@@ -45,7 +45,7 @@ it does not get pushed to codeberg.
   (SIGSTOP was rejected because it freezes the display — see decisions.)
 - `alacritty-reset-theme.sh` — undo the random theme set by
   `alacritty-randomize-theme.sh` on the focused Alacritty window via
-  `SUPER+SHIFT+T`. Mechanism: send OSC 110 (`\e]110\a`) and OSC 111
+  `SUPER+ALT+T`. Mechanism: send OSC 110 (`\e]110\a`) and OSC 111
   (`\e]111\a`) to the terminal's PTY to reset fg/bg to the
   alacritty.toml defaults; reset Hyprland border with
   `hyprctl setprop address:0x… activebordercolor -1`.
@@ -72,10 +72,10 @@ it does not get pushed to codeberg.
 Free slots in `hyprland.conf` (none of these are bound currently):
 
 - `SUPER+I` — reserved for lock-toggle TODO
-- `SUPER+SHIFT+T` — reserved for reset-theme TODO
+- `SUPER+ALT+T` — reserved for reset-theme TODO
 - `SUPER+A/B/C/D/G/M/N/S/U/X/Y/Z` (single-letter, no shift) — free
 - `SUPER+SHIFT+<letter>` for the same set — free
 - `SUPER+F4/F5/F7/F8/F10/F11/F12` — free
-- All `SUPER+ALT+*` and `SUPER+CTRL+*` combinations — free
+- All other `SUPER+ALT+*` and `SUPER+CTRL+*` combinations — free
 
 Bound: see the keybinding tables in `README.md`.

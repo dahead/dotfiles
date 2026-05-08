@@ -239,7 +239,7 @@ Modifier `$mainMod` is `SUPER`.
   most recently locked window. Process inside keeps running, output keeps
   rendering; only keyboard input is blocked.
 - `alacritty-reset-theme.sh` — counterpart to the theme randomizer, bound
-  to `SUPER + SHIFT + T`. Sends OSC 110 / OSC 111 to the focused
+  to `SUPER + ALT + T`. Sends OSC 110 / OSC 111 to the focused
   Alacritty window's PTY to reset foreground / background to the
   `alacritty.toml` defaults, then resets the Hyprland border via
   `hyprctl setprop address:0x… activebordercolor -1`.
