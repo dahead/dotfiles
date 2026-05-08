@@ -1,0 +1,116 @@
+// -*- mode: json -*-
+{
+	"layer": "top",
+	"position": "top",
+	"modules-left": [
+		"hyprland/workspaces",
+		"niri/workspaces"
+	],
+	"modules-right": [
+		"pulseaudio",
+		"bluetooth",
+		"memory",
+		"cpu",
+		"custom/disk-gauge",
+		"network",
+		"tray",
+		"clock"
+	],
+	"hyprland/workspaces": {
+	  "format": "{icon}",
+	  "disable-scroll": true,
+	  "on-click": "activate",
+	  "format-icons": {
+	    "1": "",
+	    "2": "",
+	    "3": "",
+	    "4": "",
+	    "5": "",
+	    "urgent": "",
+	    "active": "",
+	    "default": ""
+	  },
+	  "sort-by-number": false
+	},
+	"niri/workspaces": {
+	  "format": "{icon}",
+	  "disable-scroll": true,
+	  "on-click": "activate",
+	  "format-icons": {
+	    "1": "",
+	    "2": "",
+	    "3": "",
+	    "4": "",
+	    "5": "",
+	    "urgent": "",
+	    "active": "",
+	    "default": ""
+	  },
+	  "sort-by-number": true
+	},
+	"clock": {
+		"format": "  {:%a %Y-%m-%d | %H:%M:%S}",
+		"tooltip-format": "{:%A, %B %d %Y | 📆 Week %V | 🕐 %H:%M}",
+		"format-alt": "  {:%Y-%m-%d}",
+		"interval": 1
+	},
+	"pulseaudio": {
+		"format": "{icon} {volume:2}%",
+		"format-bluetooth": "  {volume}%",
+		"format-muted": "  muted",
+		"format-icons": {
+			"headphones": " ",
+			"handsfree": " ",
+			"headset": " ",
+			"phone": " ",
+			"portable": " ",
+			"car": " ",
+			"default": [" ", " ", " "]
+		},
+		"scroll-step": 5,
+		"on-click-right": "pamixer -t",
+		"on-click": "pavucontrol"
+	},
+	"bluetooth": {
+		"format": "  {status}",
+		"format-disabled": "",
+		"format-connected": "  {num_connections}",
+		"tooltip-format": "{controller_alias}\t{controller_address}",
+		"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+		"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+		"format-alt": "bluetooth: {status}",
+		"on-click": "blueman-manager",
+		"on-click-right": "bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on"
+	},
+	"memory": {
+		"interval": 5,
+		"format": "  {used:0.1f}G",
+		"tooltip-format": "{used:0.1f}G / {total:0.1f}G ({percentage}%)\nSwap: {swapUsed:0.1f}G / {swapTotal:0.1f}G"
+	},
+	"network": {
+		"interval": 10,
+		"format-wifi": "  {essid} ({signalStrength}%)",
+		"format-ethernet": "  {ifname}: {ipaddr}/{cidr}",
+		"format-disconnected": "  disconnected",
+		"tooltip-format-wifi": "{essid} ({signalStrength}%)\n⬆ {bandwidthUpBits}  ⬇ {bandwidthDownBits}",
+		"tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\n⬆ {bandwidthUpBits}  ⬇ {bandwidthDownBits}",
+		"tooltip-format-disconnected": "No network"
+	},
+	"cpu": {
+		"interval": 5,
+		"format": "  {usage:2}%",
+		"on-click": "alacritty -e btop"
+	},
+	"tray": {
+		"icon-size": 24
+	},
+	"custom/disk-gauge": {
+		"exec": "~/.config/waybar/disk-gauge.sh",
+		"return-type": "json",
+		"interval": 60,
+		"format": "  {}",
+		"tooltip": true,
+		"markup": true
+	}
+}
+

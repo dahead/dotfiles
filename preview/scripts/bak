@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+if [[ $# -eq 0 ]]; then
+  echo "Usage: bak <file>" >&2
+  exit 1
+fi
+
+file="$1"
+
+if [[ ! -e "$file" ]]; then
+  echo "bak: '$file' not found" >&2
+  exit 1
+fi
+
+dest="${file}.bak"
+n=1
+while [[ -e "$dest" ]]; do
+  dest="${file}.bak.${n}"
+  ((n++))
+done
+
+cp -- "$file" "$dest" && echo "$dest"
