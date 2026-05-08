@@ -186,6 +186,7 @@ Modifier `$mainMod` is `SUPER`.
 |---|---|
 | `SUPER + F6` | dlclip — yt-dlp on URL from clipboard |
 | `SUPER + T` | Randomize Alacritty theme on focused window (bg/fg + Hyprland border) |
+| `SUPER + ALT + T` | Reset Alacritty theme to `alacritty.toml` defaults on focused window |
 
 ## Custom scripts
 
@@ -195,6 +196,7 @@ Modifier `$mainMod` is `SUPER`.
 |---|---|
 | `record.sh` | Toggle area screen recording. First call → slurp + start wf-recorder. Second call → SIGINT, finalize file, copy path to clipboard, notify. Output: `~/Videos/Captures/<YYYY-MM-DD_HH-MM-SS>.mp4` |
 | `alacritty-randomize-theme.sh` | Randomize bg/fg of the focused Alacritty window via OSC 10/11; tint Hyprland border to match. |
+| `alacritty-reset-theme.sh` | Reset the focused Alacritty window's bg/fg via OSC 110/111 to alacritty.toml defaults; clear the per-window Hyprland border override. |
 | `airpods-toggle.sh`, `bose-qc-ultra-2-toggle.sh`, `bose-soundlink-max-toggle.sh` | Bluetooth audio device connect toggles via `bluetoothctl`. |
 | `8BitDo-GamePad-pair.sh`, `8BitDo-GamePad-unpair.sh`, `Wobkey80-pair.sh` | Bluetooth pairing helpers for specific devices. |
 | `dlclip.sh` | yt-dlp helper that reads a URL from the clipboard and downloads. |
@@ -238,8 +240,3 @@ Modifier `$mainMod` is `SUPER`.
   with a LIFO state file in `/tmp` so re-pressing the key unlocks the
   most recently locked window. Process inside keeps running, output keeps
   rendering; only keyboard input is blocked.
-- `alacritty-reset-theme.sh` — counterpart to the theme randomizer, bound
-  to `SUPER + ALT + T`. Sends OSC 110 / OSC 111 to the focused
-  Alacritty window's PTY to reset foreground / background to the
-  `alacritty.toml` defaults, then resets the Hyprland border via
-  `hyprctl setprop address:0x… activebordercolor -1`.
