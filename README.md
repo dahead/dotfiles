@@ -120,7 +120,7 @@ Modifier `$mainMod` is `SUPER`.
 
 | Binding | Action |
 |---|---|
-| `SUPER + RETURN` | Open Alacritty |
+| `SUPER + RETURN` | Open Ghostty |
 | `SUPER + E` | Open Thunar |
 | `SUPER + R` | Open Fuzzel launcher |
 
@@ -211,8 +211,10 @@ Modifier `$mainMod` is `SUPER`.
 | Binding | Action |
 |---|---|
 | `SUPER + F6` | dlclip — yt-dlp on URL from clipboard |
-| `SUPER + T` | Randomize Alacritty theme on focused window (bg/fg + Hyprland border) |
-| `SUPER + ALT + T` | Reset Alacritty theme to `alacritty.toml` defaults on focused window |
+
+The former `SUPER + T` / `SUPER + ALT + T` Alacritty theme bindings are
+commented out in `hyprland.conf` — the terminal is Ghostty now, and the
+theme scripts hard-depend on the Alacritty window class + OSC codes.
 
 ## Custom scripts
 
@@ -221,8 +223,9 @@ Modifier `$mainMod` is `SUPER`.
 | Script | Purpose |
 |---|---|
 | `record.sh` | Toggle area screen recording. First call → slurp + start wf-recorder. Second call → SIGINT, finalize file, copy path to clipboard, notify. Output: `~/Videos/Captures/<YYYY-MM-DD_HH-MM-SS>.mp4` |
-| `alacritty-randomize-theme.sh` | Randomize bg/fg of the focused Alacritty window via OSC 10/11; tint Hyprland border to match. |
-| `alacritty-reset-theme.sh` | Reset the focused Alacritty window's bg/fg via OSC 110/111 to alacritty.toml defaults; clear the per-window Hyprland border override. |
+| `alacritty-randomize-theme.sh` | Randomize bg/fg of the focused Alacritty window via OSC 10/11; tint Hyprland border to match. (Legacy — binding disabled since the switch to Ghostty.) |
+| `alacritty-reset-theme.sh` | Reset the focused Alacritty window's bg/fg via OSC 110/111 to alacritty.toml defaults; clear the per-window Hyprland border override. (Legacy, see above.) |
+| `audio-set-default.sh` | Set the default audio sink by name pattern and move active streams to it, so Waybar mirrors the audible device. |
 | `airpods-toggle.sh`, `bose-qc-ultra-2-toggle.sh`, `bose-soundlink-max-toggle.sh` | Bluetooth audio device connect toggles via `bluetoothctl`. |
 | `8BitDo-GamePad-pair.sh`, `8BitDo-GamePad-unpair.sh`, `Wobkey80-pair.sh` | Bluetooth pairing helpers for specific devices. |
 | `dlclip.sh` | yt-dlp helper that reads a URL from the clipboard and downloads. |
@@ -242,6 +245,7 @@ Modifier `$mainMod` is `SUPER`.
 | `ssd-info.py` | Print SSD health/SMART info. |
 | `llama-helper.sh` | llama.cpp helper. |
 | `upd.sh` | System update helper. |
+| `clean-rust-targets.sh` | Remove `target/` build dirs from Cargo projects under `~/RustroverProjects` (or given dirs) to reclaim disk space. |
 
 ## Notes
 
