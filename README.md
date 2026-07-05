@@ -33,49 +33,75 @@ which copies every file from `preview/<rel>` to `$HOME/<rel>`. Files outside
 
 ## Packages
 
-Tested on Arch Linux. Install with `pacman -S --needed`:
+Tested on Arch Linux. Complete list of explicitly installed packages
+(`pacman -Qqen`), grouped by purpose. Install with `pacman -S --needed`:
 
 ```text
-# base
-neovim linux-headers git
+# base / boot
+base base-devel linux linux-firmware linux-headers amd-ucode efibootmgr
+kernel-modules-hook zram-generator dosfstools exfat-utils cpio
+
+# CLI tools
+neovim git git-filter-repo tmux fzf ripgrep jq tree dust wget rsync
+keychain man-db reflector btop htop unzip zip unrar socat openbsd-netcat
+perl-image-exiftool imagemagick vhs ttyd
+
+# hardware / diagnostics
+dmidecode fwupd nvme-cli smartmontools gnome-disk-utility nvtop perf
+
+# network
+iwd impala iw bind ldns net-tools traceroute nmap nethogs tcpdump
 
 # terminals
-alacritty kitty tmux
+ghostty kitty
 
-# Hyprland stack
-hyprland hyprpaper hyprutils hyprwayland-scanner hyprcursor hyprsunset
-xdg-desktop-portal-hyprland niri
+# Hyprland / Wayland stack
+hyprland hyprpaper hyprcursor hyprsunset xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk niri sway cage egl-wayland
 
 # WM addons
-waybar mako fuzzel swaylock brightnessctl wl-clipboard
-slurp grim wf-recorder otf-font-awesome jq
+waybar mako fuzzel swaylock brightnessctl wl-clipboard slurp grim
+wf-recorder
 
-# theming
-xdg-desktop-portal-gnome xdg-desktop-portal-gtk adwaita-cursors
-adwaita-icon-theme gnome-themes-extra nwg-look
+# theming / fonts
+gnome-themes-extra nwg-look ttc-iosevka ttf-dejavu ttf-nerd-fonts-symbols
+otf-font-awesome woff2-font-awesome
 
-# audio / system
-pipewire pamixer pavucontrol pango fwupd cmus xdg-user-dirs
-ttf-font-awesome ttf-iosevka fzf nmap nethogs htop btop man openssh
+# audio
+pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber
+gst-plugin-pipewire pamixer pavucontrol libpulse cmus libmad qjackctl
+jack-example-tools realtime-privileges
 
 # bluetooth
 bluez bluez-utils blueman
 
 # applications
-firefox mpv thunar thunar-volman tumbler unzip gvfs ffmpegthumbnailer
-net-tools traceroute imv thunar-archive-plugin xarchiver yt-dlp secrets
+firefox mpv libaacs imv thunar thunar-volman thunar-archive-plugin tumbler
+ffmpegthumbnailer gvfs xarchiver yt-dlp secrets seahorse gimp remmina
+freerdp input-leap cdemu-client vhba-module-dkms
 
 # nvidia (only if applicable)
-nvidia nvidia-utils lib32-nvidia-utils egl-wayland
+nvidia-open nvidia-utils lib32-nvidia-utils cuda
 
 # games (optional)
-ttf-liberation steam
+steam gamescope wine-staging dosbox
 
 # development (optional)
-mono dotnet-runtime godot go gimp
+clang cmake meson go rustup mono mingw-w64-gcc godot python-numpy
+python-scipy
+```
 
-# virtualization (optional)
-qemu-full libvirt virt-manager dnsmasq iptables-nft
+AUR (via `makepkg` or an AUR helper):
+
+```text
+sublime-text-4
+```
+
+To regenerate this list on the running system:
+
+```sh
+pacman -Qqen   # native, explicitly installed
+pacman -Qqem   # foreign (AUR), explicitly installed
 ```
 
 Apply fonts (one-off):
@@ -223,6 +249,14 @@ Modifier `$mainMod` is `SUPER`.
   variables (`LIBVA_DRIVER_NAME`, `GBM_BACKEND`, `__GLX_VENDOR_LIBRARY_NAME`,
   `NVD_BACKEND`) and `cursor.no_hardware_cursors = true`. Remove or
   adjust these on non-NVIDIA hardware.
+- `kernel-modules-hook` keeps the running kernel's modules available after
+  a pacman kernel upgrade, so USB, filesystems etc. keep working without
+  an immediate reboot. Enable its cleanup service once:
+  `systemctl enable linux-modules-cleanup.service`.
+- Bluray playback (`mpv bd:// --bluray-device=/dev/sr0`) needs `libaacs`
+  plus an AACS key database at `~/.config/aacs/KEYDB.cfg` (not tracked
+  here). Discs with additional BD+ protection would also need `libbdplus`
+  (AUR).
 - `record.sh` uses `wf-recorder` with software encoding (libx264). For
   long 4K captures consider switching to `gpu-screen-recorder` (NVENC) or
   `wl-screenrec` (VAAPI).
