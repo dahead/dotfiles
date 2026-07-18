@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
 # Toggle HDMI-A-1 on/off as a Hyprland monitor (not just dpms).
 # Disabling moves its workspaces (6-10) to DP-1; re-enabling moves them back
@@ -8,7 +9,8 @@ MON="HDMI-A-1"
 MODE="2560x1440@144,2560x0,1.00"
 
 # `hyprctl monitors` lists only enabled monitors
-if hyprctl monitors | grep -q "^Monitor $MON"; then
+active=$(hyprctl monitors)
+if [[ $active == *"Monitor $MON"* ]]; then
     hyprctl keyword monitor "$MON, disable"
     notify-send "HDMI monitor disabled" "Workspaces 6-10 moved to DP-1"
 else

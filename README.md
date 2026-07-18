@@ -114,7 +114,14 @@ gsettings set org.gnome.desktop.interface document-font-name "Iosevka Regular 11
 
 ## Hyprland keybindings
 
-Modifier `$mainMod` is `SUPER`.
+Modifier `$mainMod` is `SUPER`. Binds are organized in layers by usage
+frequency and category:
+
+- `SUPER` — daily use: apps, focus, workspaces, windows, audio
+- `SUPER + SHIFT` — secondary variant of the same key (move instead of
+  focus, sunset instead of sunrise, …)
+- `CTRL + SUPER` — display/hardware, rarely used: monitors, DPMS, color
+  temperature
 
 ### Apps
 
@@ -181,30 +188,30 @@ Modifier `$mainMod` is `SUPER`.
 | `CTRL + PRINT` | Area screenshot to clipboard (slurp + grim) |
 | `SUPER + PRINT` | Toggle area screen recording to `~/Videos/Captures/` (slurp + wf-recorder) |
 
-### Audio (multimedia keys)
-
-| Binding | Action |
-|---|---|
-| `XF86AudioRaiseVolume` | Volume +5 (pamixer) |
-| `XF86AudioLowerVolume` | Volume -5 |
-| `XF86AudioMute` | Mute toggle |
-
-### Color temperature
-
-| Binding | Action |
-|---|---|
-| `SUPER + O` | hyprsunset +100 K (warmer) |
-| `SUPER + P` | hyprsunset -100 K (cooler) |
-| `SUPER + F9` | Sunrise transition |
-| `SUPER + SHIFT + F9` | Sunset transition |
-
-### Bluetooth toggles
+### Audio (SUPER layer)
 
 | Binding | Action |
 |---|---|
 | `SUPER + F1` | AirPods toggle |
 | `SUPER + F2` | Bose QC Ultra 2 toggle |
 | `SUPER + F3` | Bose SoundLink Max toggle |
+| `SUPER + F11` | Volume -5 (pamixer) |
+| `SUPER + F12` | Volume +5 |
+| `XF86AudioRaiseVolume` | Volume +5 |
+| `XF86AudioLowerVolume` | Volume -5 |
+| `XF86AudioMute` | Mute toggle |
+
+### Display (CTRL+SUPER layer)
+
+| Binding | Action |
+|---|---|
+| `CTRL + SUPER + F1` | Toggle HDMI monitor on/off — workspaces 6–10 migrate to/from DP-1 |
+| `CTRL + SUPER + F2` | DPMS toggle DP-1 (screen blank only, workspaces stay) |
+| `CTRL + SUPER + F3` | DPMS toggle HDMI-A-1 (screen blank only, workspaces stay) |
+| `CTRL + SUPER + O` | hyprsunset +100 K (warmer) |
+| `CTRL + SUPER + P` | hyprsunset -100 K (cooler) |
+| `CTRL + SUPER + F9` | Sunrise transition |
+| `CTRL + SUPER + SHIFT + F9` | Sunset transition |
 
 ### Other
 
@@ -231,7 +238,8 @@ theme scripts hard-depend on the Alacritty window class + OSC codes.
 | `dlclip.sh` | yt-dlp helper that reads a URL from the clipboard and downloads. |
 | `gamemode.sh` | Gaming mode toggle (CPU governor / settings). |
 | `sunrise.sh`, `sunset.sh` | Gradual hyprsunset transitions toward day / night temperatures. |
-| `toggle-monitor-dpms-DP.sh`, `toggle-monitor-dpms-HDMI.sh` | Per-output DPMS on/off. |
+| `toggle-monitor-dpms-DP.sh`, `toggle-monitor-dpms-HDMI.sh` | Per-output DPMS on/off (screen blank only, workspaces stay put). |
+| `toggle-monitor-HDMI.sh` | Enable/disable HDMI-A-1 as a Hyprland output. Disabling migrates workspaces 6–10 to DP-1; re-enabling moves them back via the persistent workspace rules. For HDMI monitors that stay electrically connected when powered off. |
 
 ### `~/scripts/` (general user scripts)
 

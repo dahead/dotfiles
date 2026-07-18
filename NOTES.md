@@ -29,8 +29,11 @@ it does not get pushed to codeberg.
 - Script style: `#!/usr/bin/env bash` shebang, `set -euo pipefail`,
   US English in code/comments/CLI output. README and commit messages
   also US English. Chat is German.
-- Commits unsigned via `git -c commit.gpgsign=false commit -m …` (user
-  has SSH signing globally on but no askpass, so it would block).
+- Commits are SSH-signed (global `commit.gpgsign=true`). If the agent has
+  no identity loaded (`ssh-add -l`), load the key with a GUI passphrase
+  prompt: `SSH_ASKPASS=/usr/lib/seahorse/ssh-askpass SSH_ASKPASS_REQUIRE=force
+  ssh-add ~/.ssh/id_ed25519 < /dev/null`. The agent is a systemd user
+  service, so the key stays loaded across sessions.
 - Push to remote is always manual — never `git push` from automation.
 - Numbered lists in chat use letter-prefixed IDs (A1, A2, B1 …) for
   unambiguous references.
@@ -63,12 +66,19 @@ it does not get pushed to codeberg.
 
 ## Hotkey allocation
 
+Layer scheme (since the 2026-07-18 keybind reorg): `SUPER` = daily use,
+`SUPER+SHIFT` = secondary variant of the same key, `CTRL+SUPER` =
+display/hardware (rarely used). New binds should follow this scheme.
+
 Free slots in `hyprland.conf` (none of these are bound currently):
 
 - `SUPER+I` — reserved for lock-toggle TODO
-- `SUPER+A/B/C/D/G/M/N/S/U/X/Y/Z` (single-letter, no shift) — free
+- `SUPER+A/B/C/D/G/M/N/O/P/S/U/X/Y/Z` (single-letter, no shift) — free
+  (`O`/`P` moved to the CTRL+SUPER display layer)
 - `SUPER+SHIFT+<letter>` for the same set — free
-- `SUPER+F4/F5/F7/F8/F10/F11/F12` — free
-- All other `SUPER+ALT+*` (besides `SUPER+ALT+T`) and `SUPER+CTRL+*` combinations — free
+- `SUPER+F4/F5/F7/F8/F9/F10` — free (`F11`/`F12` are now volume)
+- `CTRL+SUPER+*` — bound: `F1/F2/F3` (monitor toggles), `O/P` (color
+  temperature), `F9` (+`SHIFT` variant, sunrise/sunset); everything else free
+- All `SUPER+ALT+*` (besides the retired `SUPER+ALT+T`) — free
 
 Bound: see the keybinding tables in `README.md`.
