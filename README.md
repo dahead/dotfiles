@@ -223,9 +223,11 @@ The former `SUPER + T` / `SUPER + ALT + T` Alacritty theme bindings are
 commented out in `hyprland.conf` — the terminal is Ghostty now, and the
 theme scripts hard-depend on the Alacritty window class + OSC codes.
 
-## Custom scripts
+## Custom scripts (`~/scripts/`)
 
-### `~/.config/hypr/scripts/`
+All scripts live in a single directory, `~/scripts/` — including the ones
+bound in `hyprland.conf` (the former `~/.config/hypr/scripts/` was merged
+here).
 
 | Script | Purpose |
 |---|---|
@@ -240,14 +242,7 @@ theme scripts hard-depend on the Alacritty window class + OSC codes.
 | `sunrise.sh`, `sunset.sh` | Gradual hyprsunset transitions toward day / night temperatures. |
 | `toggle-monitor-dpms-DP.sh`, `toggle-monitor-dpms-HDMI.sh` | Per-output DPMS on/off (screen blank only, workspaces stay put). |
 | `toggle-monitor-HDMI.sh` | Enable/disable HDMI-A-1 as a Hyprland output. Disabling migrates workspaces 6–10 to DP-1; re-enabling moves them back via the persistent workspace rules. For HDMI monitors that stay electrically connected when powered off. |
-
-### `~/scripts/` (general user scripts)
-
-| Script | Purpose |
-|---|---|
 | `bak` | Create a `.bak` (or `.bak.N`) copy of a file. |
-| `dlclip.sh` | yt-dlp helper, same as the hypr/scripts/ duplicate. |
-| `record.sh` | wf-recorder toggle, same as the hypr/scripts/ duplicate. |
 | `hw-info.sh` | Print hardware summary (CPU/GPU/RAM). |
 | `network-info.sh` | Print network summary. |
 | `ssd-info.py` | Print SSD health/SMART info. |

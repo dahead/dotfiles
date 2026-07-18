@@ -24,8 +24,9 @@ it does not get pushed to codeberg.
 
 ## Conventions
 
-- Bash scripts target `~/.config/hypr/scripts/` (Hyprland-related) or
-  `~/scripts/` (general user scripts). Not `~/.local/bin`.
+- All user scripts live in `~/scripts/` (repo: `preview/scripts/`). The
+  former `~/.config/hypr/scripts/` was merged into it on 2026-07-18;
+  `hyprland.conf` binds reference `~/scripts/…`. Not `~/.local/bin`.
 - Script style: `#!/usr/bin/env bash` shebang, `set -euo pipefail`,
   US English in code/comments/CLI output. README and commit messages
   also US English. Chat is German.
