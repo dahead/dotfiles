@@ -34,5 +34,9 @@ cat <<'EOF'
 next steps:
   1. install required packages if you have not already — see README.md
   2. reload Hyprland to pick up new keybindings: hyprctl reload
+     if this session came up on the old hyprland.conf, plain reload will not
+     switch to hyprland.lua — the config provider is resolved at startup.
+     use: hyprctl reload full-reset
+     check with: hyprctl systeminfo | grep configProvider
   3. log out and back in if shell-level configs changed
 EOF

@@ -21,6 +21,21 @@ hyprctl reload
 which copies every file from `preview/<rel>` to `$HOME/<rel>`. Files outside
 `preview/` are never touched.
 
+The Hyprland config is Lua (`hyprland.lua`). Since Hyprland 0.55 hyprlang is
+deprecated and Hyprland loads `hyprland.lua` in preference to
+`hyprland.conf` when both are present, so a fresh session picks it up on its
+own and the `hyprctl reload` above is enough.
+
+If you are switching an *already running* session that came up on
+`hyprland.conf`, plain `reload` will not change the config provider — it is
+resolved once at startup. Use `hyprctl reload full-reset`, which recreates
+the config context and can switch between lua and hyprlang. Verify with
+`hyprctl systeminfo | grep configProvider`.
+
+`monitors.lua` is per-machine and deliberately **not** tracked here. The
+`require` for it is wrapped in `pcall`, so a machine without it falls back to
+autoconfiguring whatever is plugged in instead of aborting the config.
+
 ## Repo layout
 
 - `install.sh` — first-time setup wrapper. Creates `$HOME` target dirs,
@@ -30,6 +45,11 @@ which copies every file from `preview/<rel>` to `$HOME/<rel>`. Files outside
 - `preview/` — mirror of the desired state under `$HOME`. Add a file at
   `preview/<rel>` and `deploy.sh` writes it to `$HOME/<rel>`. Files outside
   this subtree (anywhere in `$HOME`) are not tracked.
+- `preview/.config/hypr/hyprland.lua` — the active Hyprland config.
+- `preview/.config/hypr/hyprland.conf` — the same setup in the deprecated
+  hyprlang syntax, kept only as a fallback for machines still on Hyprland
+  0.54 or older. It is **not** kept in sync with the Lua config; its
+  keybinds differ, and the tables below document the Lua config.
 
 ## Packages
 
@@ -184,34 +204,46 @@ frequency and category:
 
 | Binding | Action |
 |---|---|
-| `PRINT` | Fullscreen screenshot to `~/Pictures/Screenshots/` |
+| `PRINT` | Screenshot via `screenshot.sh` → `~/Pictures/Screenshots/` |
 | `CTRL + PRINT` | Area screenshot to clipboard (slurp + grim) |
 | `SUPER + PRINT` | Toggle area screen recording to `~/Videos/Captures/` (slurp + wf-recorder) |
 
-### Audio (SUPER layer)
+### Audio
 
 | Binding | Action |
 |---|---|
 | `SUPER + F1` | AirPods toggle |
 | `SUPER + F2` | Bose QC Ultra 2 toggle |
 | `SUPER + F3` | Bose SoundLink Max toggle |
-| `SUPER + F11` | Volume -5 (pamixer) |
-| `SUPER + F12` | Volume +5 |
-| `XF86AudioRaiseVolume` | Volume +5 |
-| `XF86AudioLowerVolume` | Volume -5 |
+| `XF86AudioRaiseVolume` | Volume +5 (pamixer, repeats when held) |
+| `XF86AudioLowerVolume` | Volume -5 (pamixer, repeats when held) |
 | `XF86AudioMute` | Mute toggle |
 
-### Display (CTRL+SUPER layer)
+### Bluetooth headset calls
+
+Workaround for an HFP/SCO freeze with the QC Ultra 2 in Remmina/Teams.
 
 | Binding | Action |
 |---|---|
-| `CTRL + SUPER + F1` | Toggle HDMI monitor on/off — workspaces 6–10 migrate to/from DP-1 |
-| `CTRL + SUPER + F2` | DPMS toggle DP-1 (screen blank only, workspaces stay) |
-| `CTRL + SUPER + F3` | DPMS toggle HDMI-A-1 (screen blank only, workspaces stay) |
-| `CTRL + SUPER + O` | hyprsunset +100 K (warmer) |
-| `CTRL + SUPER + P` | hyprsunset -100 K (cooler) |
-| `CTRL + SUPER + F9` | Sunrise transition |
-| `CTRL + SUPER + SHIFT + F9` | Sunset transition |
+| `CTRL + F2` | `bt-headset-call.sh prep` — switch profile before a call |
+| `CTRL + SHIFT + F2` | `bt-headset-call.sh restore` — back to A2DP afterwards |
+| `SUPER + SHIFT + F2` | `bt-headset-call.sh status` |
+
+Deliberately not `CTRL + ALT + F2` — that is the kernel VT-switch combo and
+would jump to tty2.
+
+### hyprsunset
+
+| Binding | Action |
+|---|---|
+| `SUPER + O` | hyprsunset +100 K (warmer, repeats when held) |
+| `SUPER + P` | hyprsunset -100 K (cooler, repeats when held) |
+| `SUPER + F9` | Sunrise transition |
+| `SUPER + SHIFT + F9` | Sunset transition |
+
+There is no display/DPMS layer in the Lua config. `toggle-monitor-HDMI.sh`
+and `toggle-monitor-dpms-*.sh` are still shipped and can be run by hand, but
+only the legacy `hyprland.conf` binds them (on `CTRL + SUPER + F1/F2/F3`).
 
 ### Other
 
@@ -220,7 +252,7 @@ frequency and category:
 | `SUPER + F6` | dlclip — yt-dlp on URL from clipboard |
 
 The former `SUPER + T` / `SUPER + ALT + T` Alacritty theme bindings are
-commented out in `hyprland.conf` — the terminal is Ghostty now, and the
+commented out in `hyprland.lua` — the terminal is Ghostty now, and the
 theme scripts hard-depend on the Alacritty window class + OSC codes.
 
 ## Custom scripts
@@ -232,17 +264,30 @@ Scripts are split by ownership:
   config.
 - `~/scripts/` (repo: `preview/scripts/`) — Hyprland-independent helpers.
 
+### Hyprland-owned — `~/.config/hypr/scripts/`
+
+Bound from `hyprland.lua`.
+
 | Script | Purpose |
 |---|---|
+| `screenshot.sh` | Screenshot helper bound to `PRINT`. Output: `~/Pictures/Screenshots/` |
 | `record.sh` | Toggle area screen recording. First call → slurp + start wf-recorder. Second call → SIGINT, finalize file, copy path to clipboard, notify. Output: `~/Videos/Captures/<YYYY-MM-DD_HH-MM-SS>.mp4` |
+| `airpods-toggle.sh`, `bose-qc-ultra-2-toggle.sh`, `bose-soundlink-max-toggle.sh` | Bluetooth audio device connect toggles via `bluetoothctl`. |
+| `bt-headset-call.sh` | `prep` / `restore` / `status` for the QC Ultra 2 HFP/SCO freeze in Remmina/Teams. |
+| `sunrise.sh`, `sunset.sh` | Gradual hyprsunset transitions toward day / night temperatures. |
+| `dlclip.sh` | yt-dlp helper that reads a URL from the clipboard and downloads. |
 | `alacritty-randomize-theme.sh` | Randomize bg/fg of the focused Alacritty window via OSC 10/11; tint Hyprland border to match. (Legacy — binding disabled since the switch to Ghostty.) |
 | `alacritty-reset-theme.sh` | Reset the focused Alacritty window's bg/fg via OSC 110/111 to alacritty.toml defaults; clear the per-window Hyprland border override. (Legacy, see above.) |
+
+### Hyprland-independent — `~/scripts/`
+
+Run by hand; not bound from the Hyprland config.
+
+| Script | Purpose |
+|---|---|
 | `audio-set-default.sh` | Set the default audio sink by name pattern and move active streams to it, so Waybar mirrors the audible device. |
-| `airpods-toggle.sh`, `bose-qc-ultra-2-toggle.sh`, `bose-soundlink-max-toggle.sh` | Bluetooth audio device connect toggles via `bluetoothctl`. |
 | `8BitDo-GamePad-pair.sh`, `8BitDo-GamePad-unpair.sh`, `Wobkey80-pair.sh` | Bluetooth pairing helpers for specific devices. |
-| `dlclip.sh` | yt-dlp helper that reads a URL from the clipboard and downloads. |
 | `gamemode.sh` | Gaming mode toggle (CPU governor / settings). |
-| `sunrise.sh`, `sunset.sh` | Gradual hyprsunset transitions toward day / night temperatures. |
 | `toggle-monitor-dpms-DP.sh`, `toggle-monitor-dpms-HDMI.sh` | Per-output DPMS on/off (screen blank only, workspaces stay put). |
 | `toggle-monitor-HDMI.sh` | Enable/disable HDMI-A-1 as a Hyprland output. Disabling migrates workspaces 6–10 to DP-1; re-enabling moves them back via the persistent workspace rules. For HDMI monitors that stay electrically connected when powered off. |
 | `bak` | Create a `.bak` (or `.bak.N`) copy of a file. |
@@ -253,12 +298,19 @@ Scripts are split by ownership:
 | `upd.sh` | System update helper. |
 | `clean-rust-targets.sh` | Remove `target/` build dirs from Cargo projects under `~/RustroverProjects` (or given dirs) to reclaim disk space. |
 
+The three `toggle-monitor-*` scripts are Hyprland-related but sit here because
+`hyprland.lua` does not bind them — only the legacy `hyprland.conf` does. Their
+classification is still open.
+
 ## Notes
 
-- The `~/.config/hypr/hyprland.conf` sets NVIDIA-specific environment
-  variables (`LIBVA_DRIVER_NAME`, `GBM_BACKEND`, `__GLX_VENDOR_LIBRARY_NAME`,
-  `NVD_BACKEND`) and `cursor.no_hardware_cursors = true`. Remove or
-  adjust these on non-NVIDIA hardware.
+- `hyprland.lua` is set up for **AMD**, not NVIDIA: it sets
+  `LIBVA_DRIVER_NAME=radeonsi` and leaves `GBM_BACKEND` /
+  `__GLX_VENDOR_LIBRARY_NAME` commented out. Those two are NVIDIA-only and
+  broke VAAPI/GBM/GLX on this AMD iGPU (forcing software encode). `NVD_BACKEND`
+  and `cursor.no_hardware_cursors = true` are set. On NVIDIA hardware you need
+  to reverse this: `LIBVA_DRIVER_NAME=nvidia` and uncomment the two GBM/GLX
+  variables.
 - `kernel-modules-hook` keeps the running kernel's modules available after
   a pacman kernel upgrade, so USB, filesystems etc. keep working without
   an immediate reboot. Enable its cleanup service once:
