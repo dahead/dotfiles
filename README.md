@@ -223,11 +223,14 @@ The former `SUPER + T` / `SUPER + ALT + T` Alacritty theme bindings are
 commented out in `hyprland.conf` — the terminal is Ghostty now, and the
 theme scripts hard-depend on the Alacritty window class + OSC codes.
 
-## Custom scripts (`~/scripts/`)
+## Custom scripts
 
-All scripts live in a single directory, `~/scripts/` — including the ones
-bound in `hyprland.conf` (the former `~/.config/hypr/scripts/` was merged
-here).
+Scripts are split by ownership:
+
+- `~/.config/hypr/scripts/` (repo: `preview/.config/hypr/scripts/`) —
+  everything belonging to Hyprland itself, i.e. bound from the Hyprland
+  config.
+- `~/scripts/` (repo: `preview/scripts/`) — Hyprland-independent helpers.
 
 | Script | Purpose |
 |---|---|

@@ -24,9 +24,13 @@ it does not get pushed to codeberg.
 
 ## Conventions
 
-- All user scripts live in `~/scripts/` (repo: `preview/scripts/`). The
-  former `~/.config/hypr/scripts/` was merged into it on 2026-07-18;
-  `hyprland.conf` binds reference `~/scripts/…`. Not `~/.local/bin`.
+- Scripts are split by ownership, not merged into one directory. Anything
+  that belongs to Hyprland itself — i.e. bound from the Hyprland config —
+  lives in `~/.config/hypr/scripts/` (repo:
+  `preview/.config/hypr/scripts/`). Only Hyprland-independent scripts live
+  in `~/scripts/` (repo: `preview/scripts/`). Not `~/.local/bin`.
+  This reverses the 2026-07-18 merge, which had pulled the Hyprland-owned
+  scripts out of the config directory.
 - Script style: `#!/usr/bin/env bash` shebang, `set -euo pipefail`,
   US English in code/comments/CLI output. README and commit messages
   also US English. Chat is German.
