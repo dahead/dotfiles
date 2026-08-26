@@ -1,0 +1,126 @@
+/* waybar-theme: ember
+ * Near-black warm bar, squared modules, thick colored underline instead of a border.
+ * Install: copy over ~/.config/waybar/style.css and every existing
+ * ~/.config/waybar/style-<appearance>.css, then: pkill -USR2 waybar
+ */
+
+/* ── Palette ────────────────────────────────────────────── */
+@define-color bar-top      #241a16;
+@define-color bar-bottom   #15100e;
+@define-color bar-edge     #ff8c42;
+@define-color bar-fg       #f2e2d2;
+
+@define-color pill-top     #2e211b;
+@define-color pill-bottom  #221812;
+@define-color pill-edge    #3d2c23;
+@define-color pill-fg      #e8d5c4;
+
+@define-color clock-top    #4a2a18;
+@define-color clock-bottom #331c10;
+@define-color clock-edge   #ffb347;
+@define-color clock-fg     #ffd9a0;
+
+@define-color ac-cpu       #ff6b35;
+@define-color ac-memory    #ffd23f;
+@define-color ac-disk      #ff8c42;
+@define-color ac-network   #f7b267;
+@define-color ac-audio     #ee6c4d;
+@define-color ac-bt        #c98b5e;
+@define-color ac-bt-on     #ffc857;
+
+@define-color ws-idle      #7a5c4a;
+@define-color ws-active    #ff6b35;
+@define-color dim          #57433a;
+@define-color alert        #e63946;
+
+/* ── Base ───────────────────────────────────────────────── */
+* {
+    font-family: "Iosevka", "Symbols Nerd Font", monospace;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: linear-gradient(to bottom, @bar-top, @bar-bottom);
+    color: @bar-fg;
+    border-bottom: 2px solid @bar-edge;
+}
+
+/* ── Module blocks ──────────────────────────────────────── */
+.modules-right > widget > * {
+    background: linear-gradient(to bottom, @pill-top, @pill-bottom);
+    color: @pill-fg;
+    border-radius: 0;
+    padding: 2px 11px;
+    margin: 4px 1px 3px 1px;
+    border-bottom: 2px solid @pill-edge;
+}
+
+.modules-left > widget > * {
+    margin: 3px 2px;
+}
+
+/* ── Workspaces ─────────────────────────────────────────── */
+#workspaces button {
+    background: transparent;
+    color: @ws-idle;
+    border-radius: 0;
+    padding: 2px 9px;
+    margin: 4px 1px 3px 1px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s ease;
+}
+
+#workspaces button:hover {
+    color: @bar-fg;
+    border-bottom: 2px solid @dim;
+}
+
+#workspaces button.active {
+    background: alpha(@ws-active, 0.14);
+    color: @ws-active;
+    border-bottom: 2px solid @ws-active;
+}
+
+#workspaces button.urgent {
+    background: alpha(@alert, 0.2);
+    color: @alert;
+    border-bottom: 2px solid @alert;
+}
+
+/* ── Per-module accents ─────────────────────────────────── */
+#clock {
+    background: linear-gradient(to bottom, @clock-top, @clock-bottom);
+    color: @clock-fg;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid @clock-edge;
+}
+
+#cpu               { color: @ac-cpu;     border-bottom: 2px solid @ac-cpu; }
+#memory            { color: @ac-memory;  border-bottom: 2px solid @ac-memory; }
+#custom-disk-gauge { color: @ac-disk;    border-bottom: 2px solid @ac-disk; letter-spacing: 2px; }
+#network           { color: @ac-network; border-bottom: 2px solid @ac-network; }
+#pulseaudio        { color: @ac-audio;   border-bottom: 2px solid @ac-audio; }
+
+#custom-bt-dongle,
+#custom-bt-mediatek { color: @ac-bt; border-bottom: 2px solid @ac-bt; }
+
+#custom-bt-dongle.connected,
+#custom-bt-mediatek.connected { color: @ac-bt-on; border-bottom: 2px solid @ac-bt-on; }
+
+#custom-bt-dongle.off,
+#custom-bt-mediatek.off { color: @dim; border-bottom: 2px solid @dim; }
+
+#network.disconnected { color: @dim; border-bottom: 2px solid @dim; }
+#pulseaudio.muted     { color: @alert; border-bottom: 2px solid @alert; }
+
+/* ── Tray ───────────────────────────────────────────────── */
+#tray { padding: 2px 6px; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: alpha(@alert, 0.28);
+}

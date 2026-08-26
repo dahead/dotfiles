@@ -1,0 +1,120 @@
+/* waybar-theme: nord-aurora
+ * Flat Nord polar night, no module backgrounds — colour comes from the text
+ * and a thin divider between modules.
+ * Install: copy over ~/.config/waybar/style.css and every existing
+ * ~/.config/waybar/style-<appearance>.css, then: pkill -USR2 waybar
+ */
+
+/* ── Palette ────────────────────────────────────────────── */
+@define-color bar-top      #3b4252;
+@define-color bar-bottom   #2e3440;
+@define-color bar-edge     #88c0d0;
+@define-color bar-fg       #eceff4;
+
+@define-color divider      #4c566a;
+
+@define-color ac-cpu       #88c0d0;
+@define-color ac-memory    #a3be8c;
+@define-color ac-disk      #ebcb8b;
+@define-color ac-network   #8fbcbb;
+@define-color ac-audio     #b48ead;
+@define-color ac-bt        #81a1c1;
+@define-color ac-bt-on     #8fbcbb;
+
+@define-color ws-idle      #616e88;
+@define-color ws-active    #d08770;
+@define-color dim          #4c566a;
+@define-color alert        #bf616a;
+
+/* ── Base ───────────────────────────────────────────────── */
+* {
+    font-family: "Iosevka", "Symbols Nerd Font", monospace;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: linear-gradient(to bottom, @bar-top, @bar-bottom);
+    color: @bar-fg;
+    border-bottom: 1px solid @bar-edge;
+}
+
+/* ── Flat modules, divided by a hairline ────────────────── */
+.modules-right > widget > * {
+    background: transparent;
+    color: @bar-fg;
+    border-radius: 0;
+    padding: 2px 12px;
+    margin: 4px 0;
+    border-right: 1px solid @divider;
+}
+
+.modules-right > widget:last-child > * {
+    border-right: none;
+    padding-right: 10px;
+}
+
+.modules-left > widget > * {
+    margin: 3px 2px;
+}
+
+/* ── Workspaces ─────────────────────────────────────────── */
+#workspaces button {
+    background: transparent;
+    color: @ws-idle;
+    border-radius: 3px;
+    padding: 2px 8px;
+    margin: 3px 1px;
+    transition: all 0.15s ease;
+}
+
+#workspaces button:hover {
+    background: alpha(@ac-cpu, 0.14);
+    color: @bar-fg;
+}
+
+#workspaces button.active {
+    background: @ws-active;
+    color: #2e3440;
+    font-weight: 600;
+}
+
+#workspaces button.urgent {
+    background: @alert;
+    color: #2e3440;
+}
+
+/* ── Per-module accents ─────────────────────────────────── */
+#clock {
+    color: @bar-fg;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#cpu               { color: @ac-cpu; }
+#memory            { color: @ac-memory; }
+#custom-disk-gauge { color: @ac-disk; letter-spacing: 2px; }
+#network           { color: @ac-network; }
+#pulseaudio        { color: @ac-audio; }
+
+#custom-bt-dongle,
+#custom-bt-mediatek { color: @ac-bt; }
+
+#custom-bt-dongle.connected,
+#custom-bt-mediatek.connected { color: @ac-bt-on; }
+
+#custom-bt-dongle.off,
+#custom-bt-mediatek.off { color: @dim; }
+
+#network.disconnected { color: @dim; }
+#pulseaudio.muted     { color: @alert; }
+
+/* ── Tray ───────────────────────────────────────────────── */
+#tray { padding: 2px 8px; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: alpha(@alert, 0.3);
+}

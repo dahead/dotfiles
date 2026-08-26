@@ -50,6 +50,10 @@ autoconfiguring whatever is plugged in instead of aborting the config.
   hyprlang syntax, kept only as a fallback for machines still on Hyprland
   0.54 or older. It is **not** kept in sync with the Lua config; its
   keybinds differ, and the tables below document the Lua config.
+- `preview/.config/waybar/themes/` — six interchangeable Waybar colour
+  schemes. Each is a complete stylesheet, not a patch. Install one by copying
+  it over `style.css` **and** every `style-<appearance>.css` that exists — see
+  the Waybar note under "Notes" for why all of them have to be written.
 
 ## Packages
 
@@ -322,6 +326,21 @@ classification is still open.
 - `record.sh` uses `wf-recorder` with software encoding (libx264). For
   long 4K captures consider switching to `gpu-screen-recorder` (NVENC) or
   `wl-screenrec` (VAAPI).
+- **Waybar does not necessarily read `style.css`.** Since v0.15 it asks the
+  desktop portal for the system appearance and prefers
+  `~/.config/waybar/style-dark.css` or `style-light.css` over `style.css`.
+  With `gsettings get org.gnome.desktop.interface color-scheme` returning
+  `prefer-dark` and `style-dark.css` present, editing `style.css` alone
+  changes nothing on screen. Waybar names its choice in its own log:
+  `[info] Using CSS file /home/<user>/.config/waybar/style-dark.css`. That is
+  why the three tracked stylesheets here are identical, and why installing a
+  theme from `preview/.config/waybar/themes/` means copying it over all of
+  them. `pkill -USR2 waybar` reloads without restarting the bar.
+- The bar glyphs from `preview/.config/waybar/disk-gauge.sh` keep their own
+  colours in every theme: the script emits Pango markup with `#ff4444`,
+  `#ffaa00` and `#aaffaa` hardcoded, and Pango markup overrides the
+  stylesheet. `#custom-disk-gauge { color: ... }` cannot reach those glyphs —
+  only the module's background, border and padding follow the theme.
 - The Mozilla Firefox userContent.css under
   `.mozilla/firefox/profile/chrome/` is a generic-path placeholder — copy
   it into your actual profile dir (e.g. `xxxxxx.default-release/chrome/`)

@@ -1,0 +1,113 @@
+/* waybar-theme: candy-pop
+ * Maximum colour: every module is a filled saturated block with dark text.
+ * Install: copy over ~/.config/waybar/style.css and every existing
+ * ~/.config/waybar/style-<appearance>.css, then: pkill -USR2 waybar
+ */
+
+/* ── Palette ────────────────────────────────────────────── */
+@define-color bar-top      #241b33;
+@define-color bar-bottom   #17101f;
+@define-color bar-edge     #0d0812;
+@define-color bar-fg       #f5e9ff;
+
+@define-color ink          #1a1024;   /* text on the filled blocks */
+
+@define-color ac-cpu       #4dd4ff;
+@define-color ac-memory    #7cf59a;
+@define-color ac-disk      #ffd166;
+@define-color ac-network   #59e6c9;
+@define-color ac-audio     #ff6fd8;
+@define-color ac-bt        #9b8cff;
+@define-color ac-bt-on     #56ffe0;
+@define-color ac-clock     #ff9f5a;
+
+@define-color ws-idle      #6b5b85;
+@define-color ws-active    #ff6fd8;
+@define-color dim          #4a3d5e;
+@define-color alert        #ff4d6d;
+
+/* ── Base ───────────────────────────────────────────────── */
+* {
+    font-family: "Iosevka", "Symbols Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: linear-gradient(to bottom, @bar-top, @bar-bottom);
+    color: @bar-fg;
+    border-bottom: 1px solid @bar-edge;
+}
+
+/* ── Module blocks ──────────────────────────────────────── */
+.modules-right > widget > * {
+    color: @ink;
+    background: @dim;
+    border-radius: 4px;
+    padding: 2px 10px;
+    margin: 3px 2px;
+    box-shadow: inset 0 -2px 0 alpha(#000000, 0.22);
+}
+
+.modules-left > widget > * {
+    margin: 3px 2px;
+}
+
+/* ── Workspaces ─────────────────────────────────────────── */
+#workspaces button {
+    background: alpha(#ffffff, 0.05);
+    color: @ws-idle;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin: 3px 1px;
+    transition: all 0.15s ease;
+}
+
+#workspaces button:hover {
+    background: alpha(@ac-audio, 0.2);
+    color: @bar-fg;
+}
+
+#workspaces button.active {
+    background: @ws-active;
+    color: @ink;
+}
+
+#workspaces button.urgent {
+    background: @alert;
+    color: @ink;
+}
+
+/* ── Per-module fills ───────────────────────────────────── */
+#clock             { background: @ac-clock;   color: @ink; letter-spacing: 0.5px; }
+#cpu               { background: @ac-cpu;     color: @ink; }
+#memory            { background: @ac-memory;  color: @ink; }
+#custom-disk-gauge { background: @ac-disk;    color: @ink; letter-spacing: 2px; }
+#network           { background: @ac-network; color: @ink; }
+#pulseaudio        { background: @ac-audio;   color: @ink; }
+
+#custom-bt-dongle,
+#custom-bt-mediatek { background: @ac-bt; color: @ink; }
+
+#custom-bt-dongle.connected,
+#custom-bt-mediatek.connected { background: @ac-bt-on; color: @ink; }
+
+#custom-bt-dongle.off,
+#custom-bt-mediatek.off { background: @dim; color: @bar-fg; }
+
+#network.disconnected { background: @dim;   color: @bar-fg; }
+#pulseaudio.muted     { background: @alert; color: @ink; }
+
+/* ── Tray ───────────────────────────────────────────────── */
+#tray {
+    background: alpha(#ffffff, 0.07);
+    padding: 2px 6px;
+}
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: @alert;
+}
