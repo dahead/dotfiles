@@ -89,6 +89,10 @@ hl.config({
     decoration = {
         rounding       = 0,
         active_opacity = 1.0,
+
+        -- Nothing here is rounded or transparent, so both passes render invisibly.
+        blur   = { enabled = false },
+        shadow = { enabled = false },
     },
 
     animations = {
@@ -268,13 +272,34 @@ hl.bind(mainMod .. " + SHIFT + F9", hl.dsp.exec_cmd("~/.config/hypr/scripts/suns
 -- hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/alacritty-reset-theme.sh"))
 
 
--- hypr-tagger plugin
--- Converted to hypr-tagger.lua, but only partially usable: the .so needs a
--- rebuild against 0.56.1, and presets/labels/rules/hotkeys need the plugin to
--- register Lua functions. Details in the file.
--- require("hypr-tagger")
-
 -- hypr-bond plugin
 -- Converted to hypr-bond.lua, but inert: libhypr-bond.so isn't installed on
 -- this machine. Details in the file.
 -- require("hypr-bond")
+
+
+----------------------
+---- WINDOW RULES ----
+----------------------
+
+hl.window_rule({
+    name  = "suppress-maximize-events",
+    match = { class = ".*" },
+
+    suppress_event = "maximize",
+})
+
+-- Without this, XWayland drag icons take focus mid-drag and the drop is lost.
+hl.window_rule({
+    name  = "fix-xwayland-drags",
+    match = {
+        class      = "^$",
+        title      = "^$",
+        xwayland   = true,
+        float      = true,
+        fullscreen = false,
+        pin        = false,
+    },
+
+    no_focus = true,
+})
