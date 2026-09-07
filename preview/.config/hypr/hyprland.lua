@@ -272,12 +272,6 @@ hl.bind(mainMod .. " + SHIFT + F9", hl.dsp.exec_cmd("~/.config/hypr/scripts/suns
 -- hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/alacritty-reset-theme.sh"))
 
 
--- hypr-bond plugin
--- Converted to hypr-bond.lua, but inert: libhypr-bond.so isn't installed on
--- this machine. Details in the file.
--- require("hypr-bond")
-
-
 ----------------------
 ---- WINDOW RULES ----
 ----------------------
