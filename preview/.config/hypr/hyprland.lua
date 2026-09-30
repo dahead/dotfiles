@@ -18,7 +18,7 @@ end
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal    = "ghostty"
+local terminal    = "kitty"
 local fileManager = "thunar"
 local menu        = "fuzzel"
 
@@ -89,10 +89,6 @@ hl.config({
     decoration = {
         rounding       = 0,
         active_opacity = 1.0,
-
-        -- Nothing here is rounded or transparent, so both passes render invisibly.
-        blur   = { enabled = false },
-        shadow = { enabled = false },
     },
 
     animations = {
@@ -233,8 +229,16 @@ hl.bind(mainMod .. " + SHIFT + period", hl.dsp.window.resize({ x = 0,   y = -10,
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
+-- KAM -- keyboard replacement for the mouse. Starts its own daemon if none is
+-- running, so this works from a cold boot. The portal alternative is
+-- `global, kam:activate`; see ~/Projects/hypr-kam/docs/hotkey.md for why both
+-- exist and why neither can be avoided.
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("/home/dh/.local/bin/kam trigger"))
+
 -- Screenshots & Recording
 hl.bind("CTRL + PRINT",       hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'))
+-- BMP, not PNG: Remmina passes image/png to Windows in a format Paint cannot paste; image/bmp works.
+hl.bind("CTRL + SHIFT + PRINT", hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | magick png:- BMP3:- | wl-copy --type image/bmp'))
 hl.bind("PRINT",              hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh"))
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh"))
 
@@ -253,7 +257,6 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprctl hyprsunset temperature -100"
 -----------------
 
 -- Bluetooth devices
-hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("~/.config/hypr/scripts/airpods-toggle.sh"))
 hl.bind(mainMod .. " + F2", hl.dsp.exec_cmd("~/.config/hypr/scripts/bose-qc-ultra-2-toggle.sh"))
 -- QC Ultra 2 HP call helper (fixes HFP/SCO freeze in Remmina/Teams)
 hl.bind("CTRL + F2",         hl.dsp.exec_cmd("~/.config/hypr/scripts/bt-headset-call.sh prep"))
@@ -267,10 +270,24 @@ hl.bind(mainMod .. " + F6", hl.dsp.exec_cmd("~/.config/hypr/scripts/dlclip.sh"))
 hl.bind(mainMod .. " + F9",         hl.dsp.exec_cmd("~/.config/hypr/scripts/sunrise.sh"))
 hl.bind(mainMod .. " + SHIFT + F9", hl.dsp.exec_cmd("~/.config/hypr/scripts/sunset.sh"))
 
--- Alacritty (disabled -- alacritty replaced by ghostty; scripts hard-depend on Alacritty class + OSC)
+-- Alacritty (disabled -- alacritty replaced by kitty; scripts hard-depend on Alacritty class + OSC)
 -- hl.bind(mainMod .. " + T",       hl.dsp.exec_cmd("~/.config/hypr/scripts/alacritty-randomize-theme.sh"))
 -- hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/alacritty-reset-theme.sh"))
 
+
+-- hypr-tagger plugin
+-- Converted to hypr-tagger.lua, but only partially usable: the .so needs a
+-- rebuild against 0.56.1, and presets/labels/rules/hotkeys need the plugin to
+-- register Lua functions. Details in the file.
+-- require("hypr-tagger")
+
+-- hypr-bond plugin
+-- Converted to hypr-bond.lua, but inert: libhypr-bond.so isn't installed on
+-- this machine. Details in the file.
+-- require("hypr-bond")
+
+-- DOIO KB16 macro pad binds (per machine, see /home/dh/Projects/common/projects/doio-kb16-via-layout)
+pcall(require, "kb16-pad")
 
 ----------------------
 ---- WINDOW RULES ----

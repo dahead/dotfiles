@@ -151,7 +151,7 @@ frequency and category:
 
 | Binding | Action |
 |---|---|
-| `SUPER + RETURN` | Open Ghostty |
+| `SUPER + RETURN` | Open kitty |
 | `SUPER + E` | Open Thunar |
 | `SUPER + R` | Open Fuzzel launcher |
 
@@ -210,13 +210,13 @@ frequency and category:
 |---|---|
 | `PRINT` | Screenshot via `screenshot.sh` → `~/Pictures/Screenshots/` |
 | `CTRL + PRINT` | Area screenshot to clipboard (slurp + grim) |
+| `CTRL + SHIFT + PRINT` | Area screenshot to clipboard as `image/bmp`, which pastes into a Windows guest over Remmina |
 | `SUPER + PRINT` | Toggle area screen recording to `~/Videos/Captures/` (slurp + wf-recorder) |
 
 ### Audio
 
 | Binding | Action |
 |---|---|
-| `SUPER + F1` | AirPods toggle |
 | `SUPER + F2` | Bose QC Ultra 2 toggle |
 | `SUPER + F3` | Bose SoundLink Max toggle |
 | `XF86AudioRaiseVolume` | Volume +5 (pamixer, repeats when held) |
@@ -254,9 +254,10 @@ only the legacy `hyprland.conf` binds them (on `CTRL + SUPER + F1/F2/F3`).
 | Binding | Action |
 |---|---|
 | `SUPER + F6` | dlclip — yt-dlp on URL from clipboard |
+| `SUPER + SPACE` | `kam trigger` — KAM keyboard mouse, starts its daemon if none runs |
 
 The former `SUPER + T` / `SUPER + ALT + T` Alacritty theme bindings are
-commented out in `hyprland.lua` — the terminal is Ghostty now, and the
+commented out in `hyprland.lua` — the terminal is kitty now, and the
 theme scripts hard-depend on the Alacritty window class + OSC codes.
 
 ## Custom scripts
