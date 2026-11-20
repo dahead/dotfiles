@@ -8,6 +8,7 @@
 	],
 	"modules-right": [
 		"pulseaudio",
+		"bluetooth",
 		"custom/bt-dongle",
 		"custom/bt-mediatek",
 		"memory",
@@ -85,6 +86,17 @@
 		"interval": 5,
 		"on-click": "blueman-manager",
 		"on-click-right": "~/.config/waybar/bt-adapter.sh 84:9E:56:C6:14:DA MediaTek --toggle"
+	},
+	"bluetooth": {
+		"format": "  {status}",
+		"format-disabled": "",
+		"format-connected": "  {num_connections}",
+		"tooltip-format": "{controller_alias}\t{controller_address}",
+		"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+		"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+		"format-alt": "bluetooth: {status}",
+		"on-click": "blueman-manager",
+		"on-click-right": "bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on"
 	},
 	"memory": {
 		"interval": 5,
