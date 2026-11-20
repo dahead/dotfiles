@@ -45,11 +45,8 @@ autoconfiguring whatever is plugged in instead of aborting the config.
 - `preview/` — mirror of the desired state under `$HOME`. Add a file at
   `preview/<rel>` and `deploy.sh` writes it to `$HOME/<rel>`. Files outside
   this subtree (anywhere in `$HOME`) are not tracked.
-- `preview/.config/hypr/hyprland.lua` — the active Hyprland config.
-- `preview/.config/hypr/hyprland.conf` — the same setup in the deprecated
-  hyprlang syntax, kept only as a fallback for machines still on Hyprland
-  0.54 or older. It is **not** kept in sync with the Lua config; its
-  keybinds differ, and the tables below document the Lua config.
+- `preview/.config/hypr/hyprland.lua` — the Hyprland config. The old
+  hyprlang `hyprland.conf` is no longer shipped.
 - `preview/.config/waybar/themes/` — six interchangeable Waybar colour
   schemes. Each is a complete stylesheet, not a patch. Install one by copying
   it over `style.css` **and** every `style-<appearance>.css` that exists — see
@@ -246,8 +243,8 @@ would jump to tty2.
 | `SUPER + SHIFT + F9` | Sunset transition |
 
 There is no display/DPMS layer in the Lua config. `toggle-monitor-HDMI.sh`
-and `toggle-monitor-dpms-*.sh` are still shipped and can be run by hand, but
-only the legacy `hyprland.conf` binds them (on `CTRL + SUPER + F1/F2/F3`).
+and `toggle-monitor-dpms-*.sh` are still shipped, but nothing binds them;
+run them by hand.
 
 ### Other
 
@@ -304,8 +301,7 @@ Run by hand; not bound from the Hyprland config.
 | `clean-rust-targets.sh` | Remove `target/` build dirs from Cargo projects under `~/RustroverProjects` (or given dirs) to reclaim disk space. |
 
 The three `toggle-monitor-*` scripts are Hyprland-related but sit here because
-`hyprland.lua` does not bind them — only the legacy `hyprland.conf` does. Their
-classification is still open.
+`hyprland.lua` does not bind them. Their classification is still open.
 
 ## Notes
 
