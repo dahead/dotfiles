@@ -6,7 +6,7 @@ set -euo pipefail
 # via the persistent workspace rules in the per-machine ~/.config/hypr/monitors.lua.
 
 MON="HDMI-A-1"
-MODE="2560x1440@144,2560x0,1.00"
+MODE="3840x2160@120,0x0,1.5"
 
 # `hyprctl monitors` lists only enabled monitors
 active=$(hyprctl monitors)
