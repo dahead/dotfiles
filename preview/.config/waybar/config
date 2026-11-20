@@ -8,7 +8,8 @@
 	],
 	"modules-right": [
 		"pulseaudio",
-		"bluetooth",
+		"custom/bt-dongle",
+		"custom/bt-mediatek",
 		"memory",
 		"cpu",
 		"custom/disk-gauge",
@@ -21,14 +22,14 @@
 	  "disable-scroll": true,
 	  "on-click": "activate",
 	  "format-icons": {
-	    "1": "",
-	    "2": "",
-	    "3": "",
-	    "4": "",
-	    "5": "",
-	    "urgent": "",
-	    "active": "",
-	    "default": ""
+	    "1": "",
+	    "2": "",
+	    "3": "",
+	    "4": "",
+	    "5": "",
+	    "urgent": "",
+	    "active": "",
+	    "default": ""
 	  },
 	  "sort-by-number": false
 	},
@@ -37,14 +38,14 @@
 	  "disable-scroll": true,
 	  "on-click": "activate",
 	  "format-icons": {
-	    "1": "",
-	    "2": "",
-	    "3": "",
-	    "4": "",
-	    "5": "",
-	    "urgent": "",
-	    "active": "",
-	    "default": ""
+	    "1": "",
+	    "2": "",
+	    "3": "",
+	    "4": "",
+	    "5": "",
+	    "urgent": "",
+	    "active": "",
+	    "default": ""
 	  },
 	  "sort-by-number": true
 	},
@@ -71,16 +72,19 @@
 		"on-click-right": "pamixer -t",
 		"on-click": "pavucontrol"
 	},
-	"bluetooth": {
-		"format": "  {status}",
-		"format-disabled": "",
-		"format-connected": "  {num_connections}",
-		"tooltip-format": "{controller_alias}\t{controller_address}",
-		"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-		"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-		"format-alt": "bluetooth: {status}",
+	"custom/bt-dongle": {
+		"exec": "~/.config/waybar/bt-adapter.sh 00:A7:50:70:91:B5 Dongle",
+		"return-type": "json",
+		"interval": 5,
 		"on-click": "blueman-manager",
-		"on-click-right": "bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on"
+		"on-click-right": "~/.config/waybar/bt-adapter.sh 00:A7:50:70:91:B5 Dongle --toggle"
+	},
+	"custom/bt-mediatek": {
+		"exec": "~/.config/waybar/bt-adapter.sh 84:9E:56:C6:14:DA MediaTek",
+		"return-type": "json",
+		"interval": 5,
+		"on-click": "blueman-manager",
+		"on-click-right": "~/.config/waybar/bt-adapter.sh 84:9E:56:C6:14:DA MediaTek --toggle"
 	},
 	"memory": {
 		"interval": 5,
@@ -99,7 +103,7 @@
 	"cpu": {
 		"interval": 5,
 		"format": "  {usage:2}%",
-		"on-click": "alacritty -e btop"
+		"on-click": "kitty -e btop"
 	},
 	"tray": {
 		"icon-size": 24
